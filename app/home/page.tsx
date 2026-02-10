@@ -152,7 +152,7 @@ export default function HomePage() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <div className="mb-6">
-                <Badge className="bg-orange-500 text-white px-4 py-2 text-lg mb-4">Welcome MBUMBA! 👋</Badge>
+                <Badge className="bg-orange-500 text-white px-4 py-2 text-lg mb-4">Welcome Soweto! 👋</Badge>
               </div>
               <h1 className="text-4xl lg:text-6xl font-bold mb-6">
                 Fresh Food, <span className="text-orange-300">Fair Prices</span>
@@ -344,7 +344,7 @@ export default function HomePage() {
       {/* CTA Section */}
       <section className="py-16 bg-gradient-to-r from-orange-400 to-orange-500 text-white">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Ready to Start Saving, MBUMBA?</h2>
+          <h2 className="text-3xl font-bold mb-4">Ready to Start Saving, Soweto?</h2>
           <p className="text-xl text-orange-100 mb-8 max-w-2xl mx-auto">
             Join thousands of South African families who are eating better and spending less through our community
             buying program.

@@ -15,7 +15,7 @@ export default function ContactPage() {
       {/* Hero Section */}
       <section className="py-12 md:py-16 bg-gradient-to-r from-green-600 to-green-700 text-white">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">Get In Touch, MBUMBA!</h1>
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">Get In Touch, Soweto!</h1>
           <p className="text-lg md:text-xl text-green-100 max-w-2xl mx-auto">
             Ready to join our community or have questions about our fresh produce packages? We're here to help you start
             saving and eating better.

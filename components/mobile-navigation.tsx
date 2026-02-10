@@ -70,7 +70,7 @@ export function MobileNavigation({ currentPage = "home" }: MobileNavigationProps
           <div className="py-6">
             {/* Welcome Message */}
             <div className="mb-6 p-4 bg-green-50 rounded-lg">
-              <p className="text-sm font-medium text-green-800">Welcome, MBUMBA! 👋</p>
+              <p className="text-sm font-medium text-green-800">Welcome, Soweto! 👋</p>
               <p className="text-xs text-green-600">Discover fresh produce from local farmers</p>
             </div>
 
