@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Thuba Tlala - Fresh from Farm to Table",
   description:
     "Community-driven grocery platform connecting you with local farmers and butchers through our innovative Stockvel model. Fresh, affordable, and ethical food sourcing.",
-    generator: 'v0.dev'
+    generator: 'v0.app'
 }
 
 export default function RootLayout({

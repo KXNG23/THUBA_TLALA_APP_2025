@@ -123,7 +123,7 @@ export default function StockvelPage() {
       package: "Family Package",
       rating: 5,
       comment:
-        "Our family saves R300 every week! The vegetables are so fresh, and the meat quality is excellent. MBUMBA would be proud of how we're eating now!",
+        "Our family saves R300 every week! The vegetables are so fresh, and the meat quality is excellent. Soweto would be proud of how we're eating now!",
       image: "/placeholder.svg?height=60&width=60",
     },
     {
@@ -154,7 +154,7 @@ export default function StockvelPage() {
       {/* Hero Section */}
       <section className="py-12 md:py-16 bg-gradient-to-r from-green-600 to-green-700 text-white">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">Stockvel Packages for MBUMBA</h1>
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">Stockvel Packages for Soweto</h1>
           <p className="text-lg md:text-xl text-green-100 mb-8 max-w-3xl mx-auto">
             Choose the perfect package for your family or community. Save money, eat better, and support local farmers
             through our innovative Stockvel model.
@@ -381,7 +381,7 @@ export default function StockvelPage() {
       {/* CTA Section */}
       <section className="py-12 md:py-16 bg-gradient-to-r from-orange-400 to-orange-500 text-white">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Ready to Start Saving, MBUMBA?</h2>
+          <h2 className="text-2xl md:text-3xl font-bold mb-4">Ready to Start Saving, Soweto?</h2>
           <p className="text-lg md:text-xl text-orange-100 mb-8 max-w-2xl mx-auto">
             Join thousands of South African families who are eating better and spending less. Start your Stockvel
             journey today!
