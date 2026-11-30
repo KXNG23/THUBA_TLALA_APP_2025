@@ -10,7 +10,7 @@ interface ResponsiveHeaderProps {
 
 export function ResponsiveHeader({ currentPage = "home" }: ResponsiveHeaderProps) {
   const navigationItems = [
-    { name: "Home", href: "/", active: currentPage === "home" },
+    { name: "Home", href: "/home", active: currentPage === "home" },
     { name: "About Us", href: "/about", active: currentPage === "about" },
     { name: "Stockvel", href: "/stockvel", active: currentPage === "stockvel" },
     { name: "Groceries", href: "/groceries", active: currentPage === "groceries" },
@@ -22,7 +22,7 @@ export function ResponsiveHeader({ currentPage = "home" }: ResponsiveHeaderProps
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3">
+          <Link href="/home" className="flex items-center space-x-3">
             <Image src="/logo.png" alt="Thuba Tlala Logo" width={50} height={50} />
             <div className="hidden sm:block">
               <h1 className="text-xl font-bold text-green-800">THUBA TLALA</h1>

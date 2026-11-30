@@ -17,7 +17,7 @@ export function MobileNavigation({ currentPage = "home" }: MobileNavigationProps
   const navigationItems = [
     {
       name: "Home",
-      href: "/",
+      href: "/home",
       icon: <Home className="h-5 w-5" />,
       active: currentPage === "home",
     },

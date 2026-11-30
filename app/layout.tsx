@@ -1,15 +1,22 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Thuba Tlala - Fresh from Farm to Table",
+  title: "Thuba Tlala | Community groceries, fairly priced",
   description:
-    "Community-driven grocery platform connecting you with local farmers and butchers through our innovative Stockvel model. Fresh, affordable, and ethical food sourcing.",
-    generator: 'v0.app'
+    "Shop quality groceries with your community. Thuba Tlala makes everyday food more affordable through collective buying.",
+  generator: "v0.app",
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#173d2c",
+  colorScheme: "light",
 }
 
 export default function RootLayout({

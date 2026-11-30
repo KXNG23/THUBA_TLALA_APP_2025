@@ -63,7 +63,7 @@ export default function HomePage() {
         "Standard Delivery",
       ],
       popular: false,
-      image: getFruitImage("mixed"),
+      image: getFruitImage(),
     },
   ]
 
@@ -129,7 +129,7 @@ export default function HomePage() {
               </div>
             </div>
             <nav className="hidden md:flex space-x-6">
-              <Link href="/" className="text-green-600 font-medium">
+              <Link href="/home" className="text-green-600 font-medium">
                 Home
               </Link>
               <Link href="/about" className="text-gray-600 hover:text-green-600">
@@ -449,7 +449,7 @@ export default function HomePage() {
               <h4 className="font-semibold mb-4">Quick Links</h4>
               <ul className="space-y-2 text-gray-400">
                 <li>
-                  <Link href="/" className="hover:text-white">
+                  <Link href="/home" className="hover:text-white">
                     Home
                   </Link>
                 </li>
