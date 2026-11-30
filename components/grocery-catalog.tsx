@@ -1,9 +1,11 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { ArrowUpRight, Package, Search, Tag } from "lucide-react"
+import { ArrowUpRight, Search, Tag } from "lucide-react"
+import Image from "next/image"
 import { ResponsiveHeader } from "@/components/responsive-header"
 import { makroCategories, makroProducts } from "@/lib/makro-products"
+import { getMakroProductImage } from "@/lib/makro-product-images"
 
 const makroUrl = "https://www.makro.co.za/pantry-store"
 const currency = new Intl.NumberFormat("en-ZA", {
@@ -97,12 +99,17 @@ export function GroceryCatalog() {
                 key={`${product.category}-${product.name}-${product.price}-${index}`}
                 className="group flex min-h-52 flex-col rounded-2xl border border-[#e0e6df] bg-white p-4 shadow-[0_2px_10px_rgba(25,55,35,0.035)] transition hover:-translate-y-0.5 hover:border-[#b7cbb9] hover:shadow-[0_10px_28px_rgba(25,55,35,0.09)] sm:p-5"
               >
-                <div className="mb-6 flex items-start justify-between gap-2">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#edf4ed] text-[#39734c]">
-                    <Package className="h-5 w-5" aria-hidden="true" />
-                  </span>
+                <div className="relative mb-4 aspect-square overflow-hidden rounded-xl bg-[#f7f8f4]">
+                  <Image
+                    src={getMakroProductImage(makroProducts.indexOf(product))}
+                    alt={product.name}
+                    width={312}
+                    height={312}
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                    className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-105"
+                  />
                   {product.originalPrice ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#fff3e2] px-2.5 py-1 text-[11px] font-semibold text-[#a55f15]">
+                    <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#fff3e2] px-2.5 py-1 text-[11px] font-semibold text-[#a55f15]">
                       <Tag className="h-3 w-3" aria-hidden="true" /> Sale
                     </span>
                   ) : null}
@@ -127,7 +134,7 @@ export function GroceryCatalog() {
         )}
 
         <p className="mt-8 border-t border-[#dce4dc] pt-5 text-xs leading-5 text-[#758478]">
-          Product names and listed prices were copied from the linked Makro Pantry page. Retail prices and availability can change; verify current details with Makro before purchasing. This catalog is not affiliated with or endorsed by Makro.
+          Product names, prices, and pack photos were sourced from the linked Makro Pantry page. Retail prices and availability can change; verify current details with Makro before purchasing. This catalog is not affiliated with or endorsed by Makro.
         </p>
       </section>
     </main>

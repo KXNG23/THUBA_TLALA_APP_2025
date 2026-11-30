@@ -26,7 +26,7 @@ export default function StockvelPage() {
         "Community Support Group Access",
       ],
       popular: false,
-      image: getFruitImage("mixed"),
+      image: getFruitImage(),
       idealFor: "2-3 people",
       deliveryDay: "Saturdays",
     },
