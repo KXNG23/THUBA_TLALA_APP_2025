@@ -1,13 +1,12 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { ArrowUpRight, Search, Tag } from "lucide-react"
+import { Search, Tag } from "lucide-react"
 import Image from "next/image"
 import { ResponsiveHeader } from "@/components/responsive-header"
 import { makroCategories, makroProducts } from "@/lib/makro-products"
 import { getMakroProductImage } from "@/lib/makro-product-images"
 
-const makroUrl = "https://www.makro.co.za/pantry-store"
 const currency = new Intl.NumberFormat("en-ZA", {
   style: "currency",
   currency: "ZAR",
@@ -35,22 +34,11 @@ export function GroceryCatalog() {
       <section className="border-b border-green-950/10 bg-[#173d2c] text-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-end md:justify-between md:py-16 lg:px-8">
           <div className="max-w-2xl">
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-green-100">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#f2a34a]" /> Pantry price snapshot
-            </p>
             <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Everyday groceries, clearly priced.</h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-green-100/85">
-              A browsable copy of the products and prices shown in Makro&apos;s Pantry category, organized for quick comparison.
+              Browse everyday pantry essentials and compare prices for your household.
             </p>
           </div>
-          <a
-            href={makroUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-2 rounded-full bg-[#f2a34a] px-5 py-3 text-sm font-semibold text-[#253729] transition hover:bg-[#ffc16e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            Open Makro source <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
         </div>
       </section>
 
