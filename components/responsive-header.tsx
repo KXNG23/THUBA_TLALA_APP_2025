@@ -13,6 +13,7 @@ export function ResponsiveHeader({ currentPage = "home" }: ResponsiveHeaderProps
     { name: "Home", href: "/", active: currentPage === "home" },
     { name: "About Us", href: "/about", active: currentPage === "about" },
     { name: "Stockvel", href: "/stockvel", active: currentPage === "stockvel" },
+    { name: "Groceries", href: "/groceries", active: currentPage === "groceries" },
     { name: "Contact", href: "/contact", active: currentPage === "contact" },
   ]
 

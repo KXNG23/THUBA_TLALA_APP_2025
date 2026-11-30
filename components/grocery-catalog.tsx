@@ -1,0 +1,135 @@
+"use client"
+
+import { useMemo, useState } from "react"
+import { ArrowUpRight, Package, Search, Tag } from "lucide-react"
+import { ResponsiveHeader } from "@/components/responsive-header"
+import { makroCategories, makroProducts } from "@/lib/makro-products"
+
+const makroUrl = "https://www.makro.co.za/pantry-store"
+const currency = new Intl.NumberFormat("en-ZA", {
+  style: "currency",
+  currency: "ZAR",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+})
+
+export function GroceryCatalog() {
+  const [activeCategory, setActiveCategory] = useState<string>("All products")
+  const [search, setSearch] = useState("")
+
+  const filteredProducts = useMemo(() => {
+    const normalizedSearch = search.trim().toLowerCase()
+    return makroProducts.filter((product) => {
+      const matchesCategory = activeCategory === "All products" || product.category === activeCategory
+      const matchesSearch = !normalizedSearch || product.name.toLowerCase().includes(normalizedSearch)
+      return matchesCategory && matchesSearch
+    })
+  }, [activeCategory, search])
+
+  return (
+    <main className="min-h-screen bg-[#f7f8f4] text-[#1d3026]">
+      <ResponsiveHeader currentPage="groceries" />
+
+      <section className="border-b border-green-950/10 bg-[#173d2c] text-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-end md:justify-between md:py-16 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-green-100">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#f2a34a]" /> Pantry price snapshot
+            </p>
+            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Everyday groceries, clearly priced.</h1>
+            <p className="mt-4 max-w-xl text-base leading-7 text-green-100/85">
+              A browsable copy of the products and prices shown in Makro&apos;s Pantry category, organized for quick comparison.
+            </p>
+          </div>
+          <a
+            href={makroUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-fit items-center gap-2 rounded-full bg-[#f2a34a] px-5 py-3 text-sm font-semibold text-[#253729] transition hover:bg-[#ffc16e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Open Makro source <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-5 border-b border-[#dce4dc] pb-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-sm font-medium text-[#52705c]">PANTRY CATALOG</p>
+            <h2 className="mt-1 text-2xl font-semibold tracking-tight">{filteredProducts.length} products</h2>
+          </div>
+          <label className="relative block w-full md:max-w-sm">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#708477]" aria-hidden="true" />
+            <span className="sr-only">Search products</span>
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search pantry products"
+              className="w-full rounded-xl border border-[#d7e0d7] bg-white py-3 pl-11 pr-4 text-sm outline-none transition placeholder:text-[#8a9a8d] focus:border-[#39734c] focus:ring-2 focus:ring-[#39734c]/15"
+            />
+          </label>
+        </div>
+
+        <nav aria-label="Product categories" className="-mx-4 flex gap-2 overflow-x-auto px-4 py-5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          {["All products", ...makroCategories].map((category) => {
+            const selected = activeCategory === category
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setActiveCategory(category)}
+                className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#39734c] ${
+                  selected ? "bg-[#245d3b] text-white" : "border border-[#dce4dc] bg-white text-[#53675a] hover:border-[#8eab96] hover:text-[#245d3b]"
+                }`}
+              >
+                {category}
+              </button>
+            )
+          })}
+        </nav>
+
+        {filteredProducts.length ? (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+            {filteredProducts.map((product, index) => (
+              <article
+                key={`${product.category}-${product.name}-${product.price}-${index}`}
+                className="group flex min-h-52 flex-col rounded-2xl border border-[#e0e6df] bg-white p-4 shadow-[0_2px_10px_rgba(25,55,35,0.035)] transition hover:-translate-y-0.5 hover:border-[#b7cbb9] hover:shadow-[0_10px_28px_rgba(25,55,35,0.09)] sm:p-5"
+              >
+                <div className="mb-6 flex items-start justify-between gap-2">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#edf4ed] text-[#39734c]">
+                    <Package className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  {product.originalPrice ? (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#fff3e2] px-2.5 py-1 text-[11px] font-semibold text-[#a55f15]">
+                      <Tag className="h-3 w-3" aria-hidden="true" /> Sale
+                    </span>
+                  ) : null}
+                </div>
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#728376]">{product.category}</p>
+                <h3 className="flex-1 text-sm font-semibold leading-5 text-[#24372a] sm:text-[15px]">{product.name}</h3>
+                <div className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-[#edf0eb] pt-4">
+                  <span className="text-lg font-bold tracking-tight text-[#245d3b]">{currency.format(product.price)}</span>
+                  {product.originalPrice ? (
+                    <span className="text-xs text-[#8b968d] line-through">{currency.format(product.originalPrice)}</span>
+                  ) : null}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-[#cbd8cc] bg-white px-6 py-16 text-center">
+            <Search className="mx-auto h-7 w-7 text-[#7b8c7e]" aria-hidden="true" />
+            <p className="mt-3 font-semibold">No products found</p>
+            <p className="mt-1 text-sm text-[#66776a]">Try another product name or category.</p>
+          </div>
+        )}
+
+        <p className="mt-8 border-t border-[#dce4dc] pt-5 text-xs leading-5 text-[#758478]">
+          Product names and listed prices were copied from the linked Makro Pantry page. Retail prices and availability can change; verify current details with Makro before purchasing. This catalog is not affiliated with or endorsed by Makro.
+        </p>
+      </section>
+    </main>
+  )
+}
