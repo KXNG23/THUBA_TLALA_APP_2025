@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import Image from "next/image"
 import Link from "next/link"
-import { Menu, Home, Users, Package, Phone, MessageCircle } from "lucide-react"
+import { Menu, Home, Users, Package, Phone, MessageCircle, ShoppingBasket } from "lucide-react"
 
 interface MobileNavigationProps {
   currentPage?: string
@@ -32,6 +32,12 @@ export function MobileNavigation({ currentPage = "home" }: MobileNavigationProps
       href: "/stockvel",
       icon: <Package className="h-5 w-5" />,
       active: currentPage === "stockvel",
+    },
+    {
+      name: "Groceries",
+      href: "/groceries",
+      icon: <ShoppingBasket className="h-5 w-5" />,
+      active: currentPage === "groceries",
     },
     {
       name: "Contact",
