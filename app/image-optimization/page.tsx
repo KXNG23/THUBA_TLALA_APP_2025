@@ -19,6 +19,9 @@ export default function ImageOptimizationPage() {
               <span className="text-xl font-bold text-green-800">THUBA TLALA</span>
             </div>
           </div>
+          <nav aria-label="Main navigation" className="mt-3 border-t border-gray-100 pt-3">
+            <Link href="/groceries" className="inline-flex rounded-full px-3 py-2 text-sm font-semibold text-green-700 transition hover:bg-green-50">Groceries</Link>
+          </nav>
         </div>
       </header>
 

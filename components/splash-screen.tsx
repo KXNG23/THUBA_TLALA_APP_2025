@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Check, Leaf, Users } from "lucide-react"
+import { MobileNavigation } from "@/components/mobile-navigation"
 
 const benefits = [
   "Fair prices through collective buying",
@@ -21,12 +22,19 @@ export function SplashScreen() {
             <p className="mt-0.5 text-xs text-[#718176]">Fresh · Local · Affordable</p>
           </div>
         </div>
-        <Link
-          href="/auth/login"
-          className="inline-flex items-center gap-2 rounded-full border border-[#d5ded5] bg-white px-4 py-2.5 text-sm font-semibold text-[#245d3b] transition hover:border-[#245d3b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#245d3b]"
-        >
-          Sign in <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
+        <div className="flex items-center gap-2">
+          <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
+            <Link href="/stockvel" className="rounded-full px-3 py-2.5 text-sm font-semibold text-[#53675a] transition hover:bg-white hover:text-[#245d3b]">Stockvel</Link>
+            <Link href="/groceries" className="rounded-full px-3 py-2.5 text-sm font-semibold text-[#53675a] transition hover:bg-white hover:text-[#245d3b]">Groceries</Link>
+          </nav>
+          <Link
+            href="/auth/login"
+            className="inline-flex items-center gap-2 rounded-full border border-[#d5ded5] bg-white px-4 py-2.5 text-sm font-semibold text-[#245d3b] transition hover:border-[#245d3b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#245d3b]"
+          >
+            Sign in <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+          <MobileNavigation currentPage="landing" />
+        </div>
       </header>
 
       <section className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-14 pt-8 sm:px-8 md:grid-cols-[1.05fr_0.95fr] md:gap-10 md:pb-20 md:pt-12 lg:gap-16 lg:px-10 lg:pt-16">

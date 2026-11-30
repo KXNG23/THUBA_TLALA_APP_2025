@@ -1,409 +1,83 @@
-"use client"
-
-import type React from "react"
-
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
-import { Checkbox } from "@/components/ui/checkbox"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import Image from "next/image"
 import Link from "next/link"
-import { ArrowLeft, Check, CreditCard, Smartphone, Building2, Shield, Mail, Phone } from "lucide-react"
+import { Check, ChevronLeft, ShieldCheck } from "lucide-react"
+import { ResponsiveHeader } from "@/components/responsive-header"
+import { CheckoutForm } from "@/components/checkout-form"
+import { formatZar, stockvelPackages } from "@/lib/payments/catalog"
 
-export default function SubscriptionPage() {
-  const [selectedPackage, setSelectedPackage] = useState("2")
-  const [paymentMethod, setPaymentMethod] = useState("card")
-  const [isSubmitting, setIsSubmitting] = useState(false)
+const packageFeatures: Record<keyof typeof stockvelPackages, string[]> = {
+  starter: ["3kg mixed vegetables", "2kg premium meat", "1kg seasonal fruit", "Weekly delivery"],
+  family: ["5kg mixed vegetables", "3kg premium meat", "2kg seasonal fruit", "Priority weekly delivery"],
+  community: ["25kg mixed vegetables", "15kg premium meat", "10kg seasonal fruit", "Priority express delivery"],
+  premium: ["50kg mixed vegetables", "30kg premium meat", "20kg seasonal fruit", "Dedicated account support"],
+}
 
-  const packages = {
-    "1": {
-      name: "Essential Family Pack",
-      price: "R450",
-      features: ["2kg Mixed Vegetables", "1kg Fresh Meat", "1kg Seasonal Fruits"],
-    },
-    "2": {
-      name: "Premium Family Pack",
-      price: "R750",
-      features: ["4kg Mixed Vegetables", "2kg Premium Meat", "2kg Seasonal Fruits"],
-    },
-    "3": {
-      name: "Community Bulk Pack",
-      price: "R1200",
-      features: ["8kg Mixed Vegetables", "4kg Premium Meat", "3kg Seasonal Fruits"],
-    },
-    "4": {
-      name: "Enterprise Pack",
-      price: "R2500",
-      features: ["20kg Mixed Vegetables", "10kg Premium Meat", "8kg Seasonal Fruits"],
-    },
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false)
-      // Redirect to confirmation page
-      window.location.href = "/confirmation"
-    }, 2000)
-  }
+export default async function SubscriptionPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ package?: string }>
+}) {
+  const { package: packageId } = await searchParams
+  const selectedId = packageId && packageId in stockvelPackages
+    ? packageId as keyof typeof stockvelPackages
+    : "family"
+  const selectedPackage = stockvelPackages[selectedId]
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <Link href="/stockvel" className="flex items-center space-x-2 text-green-600 hover:text-green-700">
-              <ArrowLeft className="h-5 w-5" />
-              <span>Back to Packages</span>
-            </Link>
-            <div className="flex items-center space-x-3">
-              <Image src="/logo.png" alt="Thuba Tlala Logo" width={40} height={40} />
-              <span className="text-xl font-bold text-green-800">THUBA TLALA</span>
-            </div>
-          </div>
+    <main className="min-h-screen bg-[#f7f8f4] text-[#1d3026]">
+      <ResponsiveHeader currentPage="stockvel" />
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <Link href="/stockvel" className="inline-flex items-center gap-1 text-sm font-medium text-[#52705c] hover:text-[#245d3b]">
+          <ChevronLeft className="size-4" aria-hidden="true" /> Back to Stockvel packages
+        </Link>
+        <div className="mt-6 max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#52705c]">Secure one-time order</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#173d2c] sm:text-4xl">Complete your Stockvel order</h1>
+          <p className="mt-3 text-sm leading-6 text-[#68796c]">Choose a package, add delivery details, then pay by Visa/card through Yoco or request manual EFT. Packages are one-time purchases and do not auto-renew.</p>
         </div>
-      </header>
 
-      {/* Main Content */}
-      <div className="container mx-auto px-4 py-8">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-green-800 mb-4">Complete Your Subscription</h1>
-            <p className="text-gray-600">Join our Stockvel community and start receiving fresh, local produce</p>
-          </div>
-
-          <div className="grid lg:grid-cols-3 gap-8">
-            {/* Subscription Form */}
-            <div className="lg:col-span-2">
-              <form onSubmit={handleSubmit} className="space-y-8">
-                {/* Package Selection */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                      <span className="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center text-sm font-bold">
-                        1
-                      </span>
-                      <span>Select Package</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <RadioGroup value={selectedPackage} onValueChange={setSelectedPackage}>
-                      {Object.entries(packages).map(([id, pkg]) => (
-                        <div key={id} className="flex items-center space-x-3 p-4 border rounded-lg hover:bg-gray-50">
-                          <RadioGroupItem value={id} id={`package-${id}`} />
-                          <Label htmlFor={`package-${id}`} className="flex-1 cursor-pointer">
-                            <div className="flex justify-between items-start">
-                              <div>
-                                <h4 className="font-semibold text-green-800">{pkg.name}</h4>
-                                <p className="text-sm text-gray-600 mt-1">{pkg.features.slice(0, 2).join(", ")}...</p>
-                              </div>
-                              <span className="text-lg font-bold text-orange-600">{pkg.price}/month</span>
-                            </div>
-                          </Label>
-                        </div>
-                      ))}
-                    </RadioGroup>
-                  </CardContent>
-                </Card>
-
-                {/* Personal Information */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                      <span className="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center text-sm font-bold">
-                        2
-                      </span>
-                      <span>Personal Information</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <Label htmlFor="firstName">First Name *</Label>
-                        <Input id="firstName" required />
-                      </div>
-                      <div>
-                        <Label htmlFor="lastName">Last Name *</Label>
-                        <Input id="lastName" required />
-                      </div>
-                    </div>
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <Label htmlFor="email">Email Address *</Label>
-                        <Input id="email" type="email" required />
-                      </div>
-                      <div>
-                        <Label htmlFor="phone">Phone Number *</Label>
-                        <Input id="phone" type="tel" required />
-                      </div>
-                    </div>
-                    <div>
-                      <Label htmlFor="idNumber">ID Number *</Label>
-                      <Input id="idNumber" required />
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Delivery Address */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                      <span className="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center text-sm font-bold">
-                        3
-                      </span>
-                      <span>Delivery Address</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div>
-                      <Label htmlFor="address">Street Address *</Label>
-                      <Input id="address" required />
-                    </div>
-                    <div className="grid md:grid-cols-3 gap-4">
-                      <div>
-                        <Label htmlFor="city">City *</Label>
-                        <Input id="city" required />
-                      </div>
-                      <div>
-                        <Label htmlFor="province">Province *</Label>
-                        <Select required>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select province" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="gauteng">Gauteng</SelectItem>
-                            <SelectItem value="western-cape">Western Cape</SelectItem>
-                            <SelectItem value="kwazulu-natal">KwaZulu-Natal</SelectItem>
-                            <SelectItem value="eastern-cape">Eastern Cape</SelectItem>
-                            <SelectItem value="free-state">Free State</SelectItem>
-                            <SelectItem value="limpopo">Limpopo</SelectItem>
-                            <SelectItem value="mpumalanga">Mpumalanga</SelectItem>
-                            <SelectItem value="north-west">North West</SelectItem>
-                            <SelectItem value="northern-cape">Northern Cape</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div>
-                        <Label htmlFor="postalCode">Postal Code *</Label>
-                        <Input id="postalCode" required />
-                      </div>
-                    </div>
-                    <div>
-                      <Label htmlFor="deliveryNotes">Delivery Instructions (Optional)</Label>
-                      <Textarea id="deliveryNotes" placeholder="Any special delivery instructions..." />
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Payment Method */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                      <span className="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center text-sm font-bold">
-                        4
-                      </span>
-                      <span>Payment Method</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod}>
-                      <div className="space-y-4">
-                        <div className="flex items-center space-x-3 p-4 border rounded-lg hover:bg-gray-50">
-                          <RadioGroupItem value="card" id="card" />
-                          <Label htmlFor="card" className="flex-1 cursor-pointer">
-                            <div className="flex items-center space-x-3">
-                              <CreditCard className="h-5 w-5 text-green-600" />
-                              <div>
-                                <h4 className="font-semibold">Credit/Debit Card</h4>
-                                <p className="text-sm text-gray-600">Secure payment via Visa, Mastercard</p>
-                              </div>
-                            </div>
-                          </Label>
-                        </div>
-
-                        <div className="flex items-center space-x-3 p-4 border rounded-lg hover:bg-gray-50">
-                          <RadioGroupItem value="eft" id="eft" />
-                          <Label htmlFor="eft" className="flex-1 cursor-pointer">
-                            <div className="flex items-center space-x-3">
-                              <Building2 className="h-5 w-5 text-green-600" />
-                              <div>
-                                <h4 className="font-semibold">EFT/Bank Transfer</h4>
-                                <p className="text-sm text-gray-600">Direct bank transfer</p>
-                              </div>
-                            </div>
-                          </Label>
-                        </div>
-
-                        <div className="flex items-center space-x-3 p-4 border rounded-lg hover:bg-gray-50">
-                          <RadioGroupItem value="mobile" id="mobile" />
-                          <Label htmlFor="mobile" className="flex-1 cursor-pointer">
-                            <div className="flex items-center space-x-3">
-                              <Smartphone className="h-5 w-5 text-green-600" />
-                              <div>
-                                <h4 className="font-semibold">Mobile Wallet</h4>
-                                <p className="text-sm text-gray-600">PayFast, YOCO, SnapScan</p>
-                              </div>
-                            </div>
-                          </Label>
-                        </div>
-                      </div>
-                    </RadioGroup>
-
-                    {paymentMethod === "card" && (
-                      <div className="mt-6 space-y-4">
-                        <div>
-                          <Label htmlFor="cardNumber">Card Number *</Label>
-                          <Input id="cardNumber" placeholder="1234 5678 9012 3456" required />
-                        </div>
-                        <div className="grid grid-cols-3 gap-4">
-                          <div className="col-span-2">
-                            <Label htmlFor="expiryDate">Expiry Date *</Label>
-                            <Input id="expiryDate" placeholder="MM/YY" required />
-                          </div>
-                          <div>
-                            <Label htmlFor="cvv">CVV *</Label>
-                            <Input id="cvv" placeholder="123" required />
-                          </div>
-                        </div>
-                        <div>
-                          <Label htmlFor="cardName">Name on Card *</Label>
-                          <Input id="cardName" required />
-                        </div>
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-
-                {/* Terms and Conditions */}
-                <Card>
-                  <CardContent className="pt-6">
-                    <div className="space-y-4">
-                      <div className="flex items-start space-x-3">
-                        <Checkbox id="terms" required />
-                        <Label htmlFor="terms" className="text-sm leading-relaxed">
-                          I agree to the{" "}
-                          <Link href="#" className="text-green-600 hover:underline">
-                            Terms and Conditions
-                          </Link>{" "}
-                          and
-                          <Link href="#" className="text-green-600 hover:underline ml-1">
-                            Privacy Policy
-                          </Link>
-                        </Label>
-                      </div>
-                      <div className="flex items-start space-x-3">
-                        <Checkbox id="marketing" />
-                        <Label htmlFor="marketing" className="text-sm leading-relaxed">
-                          I would like to receive updates about new products and special offers
-                        </Label>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Submit Button */}
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full bg-green-600 hover:bg-green-700 text-white py-3"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? "Processing..." : "Complete Subscription"}
-                </Button>
-              </form>
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_0.85fr]">
+          <section className="space-y-4" aria-labelledby="package-heading">
+            <div>
+              <h2 id="package-heading" className="text-lg font-semibold text-[#24372a]">Choose a package</h2>
+              <p className="mt-1 text-sm text-[#718176]">Prices are verified again on the server before checkout.</p>
             </div>
-
-            {/* Order Summary */}
-            <div className="lg:col-span-1">
-              <Card className="sticky top-4">
-                <CardHeader>
-                  <CardTitle>Order Summary</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="p-4 bg-green-50 rounded-lg">
-                    <h4 className="font-semibold text-green-800 mb-2">
-                      {packages[selectedPackage as keyof typeof packages].name}
-                    </h4>
-                    <ul className="text-sm text-gray-600 space-y-1">
-                      {packages[selectedPackage as keyof typeof packages].features.map((feature, index) => (
-                        <li key={index} className="flex items-center space-x-2">
-                          <Check className="h-4 w-4 text-green-600" />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
+            <div className="grid gap-3 sm:grid-cols-2">
+              {Object.values(stockvelPackages).map((pkg) => {
+                const selected = pkg.id === selectedId
+                return (
+                  <Link
+                    key={pkg.id}
+                    href={`/subscription?package=${pkg.id}`}
+                    aria-current={selected ? "true" : undefined}
+                    className={`rounded-2xl border p-4 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#245d3b] ${selected ? "border-[#39734c] bg-[#f2f7f1] shadow-sm" : "border-[#dce4dc] bg-white hover:border-[#a9c0ae]"}`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="font-semibold text-[#173d2c]">{pkg.name}</h3>
+                      {selected ? <span className="rounded-full bg-[#245d3b] px-2.5 py-1 text-[11px] font-semibold text-white">Selected</span> : null}
+                    </div>
+                    <p className="mt-2 text-xl font-bold text-[#245d3b]">{formatZar(pkg.amountCents)} <span className="text-xs font-medium text-[#718176]">one-time</span></p>
+                    <ul className="mt-3 space-y-1.5">
+                      {packageFeatures[pkg.id].map((feature) => <li key={feature} className="flex items-center gap-2 text-xs text-[#607066]"><Check className="size-3.5 text-[#39734c]" aria-hidden="true" />{feature}</li>)}
                     </ul>
-                  </div>
-
-                  <div className="space-y-2 pt-4 border-t">
-                    <div className="flex justify-between">
-                      <span>Monthly Subscription</span>
-                      <span>{packages[selectedPackage as keyof typeof packages].price}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Delivery Fee</span>
-                      <span className="text-green-600">Free</span>
-                    </div>
-                    <div className="flex justify-between font-semibold text-lg pt-2 border-t">
-                      <span>Total</span>
-                      <span className="text-orange-600">
-                        {packages[selectedPackage as keyof typeof packages].price}/month
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="bg-blue-50 p-4 rounded-lg">
-                    <div className="flex items-start space-x-2">
-                      <Shield className="h-5 w-5 text-blue-600 mt-0.5" />
-                      <div>
-                        <h5 className="font-semibold text-blue-800 text-sm">Secure Payment</h5>
-                        <p className="text-xs text-blue-600 mt-1">
-                          Your payment information is encrypted and secure. You'll receive email confirmation and
-                          invoices automatically.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3 pt-4 border-t">
-                    <div className="flex items-center space-x-2 text-sm text-gray-600">
-                      <Mail className="h-4 w-4" />
-                      <span>Email confirmation sent</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-sm text-gray-600">
-                      <Phone className="h-4 w-4" />
-                      <span>SMS delivery updates</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-sm text-gray-600">
-                      <Shield className="h-4 w-4" />
-                      <span>Automatic invoicing</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  </Link>
+                )
+              })}
             </div>
-          </div>
-        </div>
-      </div>
+          </section>
 
-      {/* Footer */}
-      <footer className="bg-green-800 text-white py-8 mt-16">
-        <div className="container mx-auto px-4 text-center">
-          <div className="flex items-center justify-center space-x-3 mb-4">
-            <Image src="/logo.png" alt="Thuba Tlala Logo" width={40} height={40} />
-            <span className="text-xl font-bold">THUBA TLALA</span>
-          </div>
-          <p className="text-green-200">Fresh from Farm to Table - Serving Communities, Government & Traders</p>
+          <section className="h-fit rounded-3xl border border-[#e0e6df] bg-white p-5 shadow-sm sm:p-7" aria-labelledby="delivery-heading">
+            <div className="mb-5 border-b border-[#edf0eb] pb-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.13em] text-[#718176]">Your selection</p>
+              <h2 className="mt-1 text-xl font-semibold text-[#173d2c]">{selectedPackage.name}</h2>
+              <p className="mt-1 text-2xl font-bold text-[#245d3b]">{formatZar(selectedPackage.amountCents)}</p>
+              <p className="mt-1 text-xs text-[#718176]">One-time payment · no recurring charges</p>
+            </div>
+            <h3 id="delivery-heading" className="mb-4 text-lg font-semibold text-[#24372a]">Delivery and payment</h3>
+            <CheckoutForm orderType="stockvel" packageId={selectedPackage.id} totalCents={selectedPackage.amountCents} />
+            <p className="mt-4 flex items-center gap-2 text-xs leading-5 text-[#718176]"><ShieldCheck className="size-4 shrink-0 text-[#39734c]" aria-hidden="true" />Card details are entered only on Yoco&apos;s secure hosted checkout.</p>
+          </section>
         </div>
-      </footer>
-    </div>
+      </section>
+    </main>
   )
 }
