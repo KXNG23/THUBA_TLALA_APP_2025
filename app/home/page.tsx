@@ -138,6 +138,9 @@ export default function HomePage() {
               <Link href="/stockvel" className="text-gray-600 hover:text-green-600">
                 Stockvel
               </Link>
+              <Link href="/groceries" className="text-gray-600 hover:text-green-600">
+                Groceries
+              </Link>
               <Link href="/contact" className="text-gray-600 hover:text-green-600">
                 Contact
               </Link>
@@ -289,7 +292,7 @@ export default function HomePage() {
                     ))}
                   </ul>
 
-                  <Link href="/subscription">
+                  <Link href={`/subscription?package=${pkg.id}`}>
                     <Button className="w-full bg-green-600 hover:bg-green-700 text-white">Select Package</Button>
                   </Link>
                 </CardContent>

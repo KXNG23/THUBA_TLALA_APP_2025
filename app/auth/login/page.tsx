@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import Link from "next/link"
 import { AuthForm } from "@/components/auth/auth-form"
 
 export const metadata: Metadata = {
@@ -55,7 +56,11 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         <p className="relative z-10 text-xs text-green-100/60">Thuba Tlala · Community food bank and Stockvel club</p>
       </section>
 
-      <section className="flex min-h-screen items-center justify-center px-5 py-8 sm:px-8">
+      <section className="relative flex min-h-screen items-center justify-center px-5 py-8 sm:px-8">
+        <nav aria-label="Main navigation" className="absolute right-5 top-5 flex items-center gap-2 sm:right-8 sm:top-8">
+          <Link href="/stockvel" className="rounded-full px-3 py-2 text-sm font-semibold text-[#53675a] transition hover:bg-white hover:text-[#245d3b]">Stockvel</Link>
+          <Link href="/groceries" className="rounded-full border border-[#d5ded5] bg-white px-3 py-2 text-sm font-semibold text-[#245d3b] transition hover:border-[#245d3b]">Groceries</Link>
+        </nav>
         <AuthForm nextPath={nextPath ?? "/home"} />
       </section>
     </main>

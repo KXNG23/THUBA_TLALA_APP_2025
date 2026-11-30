@@ -256,7 +256,7 @@ export default function StockvelPage() {
                   </ul>
 
                   <div className="space-y-3">
-                    <Link href="/subscription">
+                    <Link href={`/subscription?package=${pkg.id}`}>
                       <Button className="w-full bg-green-600 hover:bg-green-700 text-white">
                         <ShoppingCart className="mr-2 h-4 w-4" />
                         Select This Package
